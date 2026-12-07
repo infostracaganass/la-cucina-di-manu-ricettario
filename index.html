@@ -437,6 +437,18 @@ button,input,summary{font-family:inherit}
 .back-to-top{font-weight:400}
 @media(max-width:680px){.preview,.recipe-body{font-size:1rem;line-height:1.65}.card h2{font-size:1.35rem}.search-panel.compact input[type=search]{font-size:16px}}
 
+  
+/* Scroll cues for recipe categories */
+.filter-strip{display:flex;align-items:center;gap:5px;margin-top:12px;min-width:0}
+.filter-strip .filters{flex:1;min-width:0;margin:0;display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:4px 2px;overscroll-behavior-x:contain}
+.filter-strip .filters::-webkit-scrollbar{display:none}
+.filter-strip .chip{flex:none;white-space:nowrap}
+.filter-arrow{flex:none;display:grid;place-items:center;width:30px;height:34px;border:1px solid #d9dfd5;border-radius:8px;background:#f6f2e7;color:#365741;cursor:pointer;font:400 20px/1 system-ui,sans-serif;padding:0}
+.filter-arrow[hidden]{display:none}
+.filter-arrow:disabled{visibility:hidden;pointer-events:none}
+.filter-arrow:focus-visible{outline-offset:1px}
+@media(max-width:680px){.filter-strip{margin-top:6px;gap:3px}.search-panel .filter-strip .filters,.search-panel.compact .filter-strip .filters{margin:0;padding:4px 2px;scrollbar-width:none}.filter-arrow{width:28px;height:34px}}
+
   </style>
 
   <script defer src="https://cdn.vercel-insights.com/v1/script.js"></script>
@@ -471,7 +483,7 @@ button,input,summary{font-family:inherit}
             <button class="search-btn" id="searchBtn" type="submit">Cerca</button>
             <button class="clear-btn" id="clearBtn" type="button">Cancella</button>
           </form>
-          <div class="filters" id="filters" aria-label="Filtri categoria"></div>
+          <div class="filter-strip"><button type="button" class="filter-arrow" id="filtersPrev" aria-label="Scorri categorie a sinistra" aria-controls="filters" hidden disabled>‹</button><div class="filters" id="filters" aria-label="Filtri categoria"></div><button type="button" class="filter-arrow" id="filtersNext" aria-label="Scorri categorie a destra" aria-controls="filters" hidden disabled>›</button></div>
         </div>
       </div>
     </section>
@@ -561,13 +573,44 @@ button,input,summary{font-family:inherit}
       return score;
     }
 
+    function updateFilterArrows() {
+      const track = el.filters;
+      const prev = document.getElementById('filtersPrev');
+      const next = document.getElementById('filtersNext');
+      // Measure with controls removed only when all categories fit in the entire strip.
+      const available = track.parentElement.clientWidth;
+      const chips = Array.from(track.children);
+      const style = getComputedStyle(track);
+      const gap = parseFloat(style.columnGap) || 0;
+      const required = chips.reduce((sum, chip) => sum + chip.getBoundingClientRect().width, 0) + Math.max(0, chips.length - 1) * gap + (parseFloat(style.paddingLeft)||0) + (parseFloat(style.paddingRight)||0);
+      const overflow = required > available + 1;
+      prev.hidden = next.hidden = !overflow;
+      prev.disabled = !overflow || track.scrollLeft <= 2;
+      next.disabled = !overflow || track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
+    }
+
+    function moveFilters(direction) {
+      const track = el.filters;
+      track.scrollBy({left:direction * Math.max(100, track.clientWidth * .75), behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
+    }
+
+    document.getElementById('filtersPrev').addEventListener('click', () => moveFilters(-1));
+    document.getElementById('filtersNext').addEventListener('click', () => moveFilters(1));
+    el.filters.addEventListener('scroll', updateFilterArrows, {passive:true});
+    window.addEventListener('resize', updateFilterArrows);
+    window.addEventListener('load', updateFilterArrows);
+    if ('ResizeObserver' in window) new ResizeObserver(updateFilterArrows).observe(el.filters.parentElement);
+
     function renderFilters() {
+      const previousScroll = el.filters.scrollLeft;
       el.filters.innerHTML = CATEGORIES.map(cat => `<button class="chip ${cat === activeCategory ? 'active' : ''}" aria-pressed="${cat === activeCategory}" data-cat="${escapeHtml(cat)}">${escapeHtml(cat)}</button>`).join('');
       el.filters.querySelectorAll('button').forEach(btn => btn.addEventListener('click', () => {
         activeCategory = btn.dataset.cat;
         renderFilters();
         render();
       }));
+      el.filters.scrollLeft = previousScroll;
+      updateFilterArrows();
     }
 
     function renderBlocks(blocks) {
