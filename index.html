@@ -489,6 +489,24 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 .special-filter{font:inherit;width:100%;max-width:460px;border:1px solid #cdd5c9;border-radius:10px;padding:10px 12px;background:white;margin-bottom:12px}
 @media(max-width:680px){.book-grid,.discovery{grid-template-columns:1fr}.book-card img{width:80px;height:112px}.view-hero h1{font-size:2.15rem}.feature-panel .btn{width:100%}.weekly,.season-teaser{padding:12px}.back-to-top{bottom:calc(86px + env(safe-area-inset-bottom,0px))}}
 
+
+/* Christmas edition and search-first results */
+.discovery{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+.weekly,.season-teaser{min-width:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:4px}
+.season-teaser{position:relative;overflow:hidden;background:linear-gradient(125deg,#812c36,#61252e);color:#fff9ed;border:1px solid #b89450;box-shadow:0 4px 15px #61252e12}
+.season-teaser::after{content:"";position:absolute;right:-30px;top:-45px;width:120px;height:120px;border:1px solid #ffffff20;border-radius:50%;box-shadow:0 0 0 16px #ffffff09;pointer-events:none}
+.christmas-label{display:flex;gap:7px;align-items:center}
+.season-teaser .eyebrow{color:#f5dfad}
+.season-teaser h2{color:#fff9ed}
+.season-teaser p{color:#f6e7dd}
+.christmas-icon{display:inline-block;font-size:1.4rem;transform-origin:bottom center;animation:manu-festive 4s ease-in-out infinite}
+.christmas-stars{color:#f1d395;font-size:.9rem}
+.season-teaser .btn{background:#f8edca;border-color:#f8edca;color:#365741;min-height:36px;padding:7px 12px}
+@keyframes manu-festive{0%,75%,100%{transform:rotate(0)}82%{transform:rotate(-7deg)}90%{transform:rotate(7deg)}}
+#searchPanel{scroll-margin-top:8px}
+@media(max-width:680px){.discovery{grid-template-columns:minmax(0,1fr);gap:8px}.weekly,.season-teaser{padding:12px 14px}.christmas-icon{font-size:1.25rem}.season-teaser .btn,.weekly .btn{width:auto;max-width:100%}}
+@media(prefers-reduced-motion:reduce){.christmas-icon{animation:none}}
+
 </style>
 
   <script defer src="https://cdn.vercel-insights.com/v1/script.js"></script>
@@ -509,6 +527,7 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
       </section>
     </header>
 
+    <div class="discovery"><div class="season-teaser"><div class="christmas-label"><span class="christmas-icon" aria-hidden="true">🎄</span><span class="eyebrow">Speciale Natale 2026</span><span class="christmas-stars" aria-hidden="true">✦</span></div><h2 style="font:400 1.3rem Georgia,serif;margin:6px 0">Un gustoso Natale</h2><p>12 nuove idee in regalo.</p><button class="btn" type="button" data-view="speciali">Scopri lo speciale →</button></div><div class="weekly"><span class="eyebrow">La ricetta della settimana</span><h2 id="weeklyTitle"></h2><button type="button" class="btn" id="weeklyOpen">Apri ricetta →</button></div></div>
     <section class="search-panel" id="searchPanel" aria-label="Ricerca ricette">
       <div class="search-table">
         <div class="search-title">
@@ -526,7 +545,7 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
       </div>
     </section>
 
-    <div class="discovery"><div class="season-teaser"><span class="eyebrow">Speciale Natale 2026</span><h2 style="font:400 1.3rem Georgia,serif;margin:6px 0">Un gustoso Natale</h2><p>12 nuove idee in regalo.</p><button class="btn" type="button" data-view="speciali">Scopri lo speciale →</button></div><div class="weekly"><span class="eyebrow">La ricetta della settimana</span><h2 id="weeklyTitle"></h2><button type="button" class="btn" id="weeklyOpen">Apri ricetta →</button></div></div><div class="recipe-tools"><button type="button" class="btn" id="surprise">↻ Sorprendimi!</button><button type="button" class="btn fav-toggle" id="favoritesToggle" aria-pressed="false">♡ Preferiti</button></div><div class="meta-bar"><span id="count" role="status"></span></div>
+    <div class="recipe-tools"><button type="button" class="btn" id="surprise">↻ Sorprendimi!</button><button type="button" class="btn fav-toggle" id="favoritesToggle" aria-pressed="false">♡ Preferiti</button></div><div class="meta-bar"><span id="count" role="status"></span></div>
 
     <section class="grid" id="results" aria-live="polite"></section>
     <section class="empty" id="emptyState">
@@ -737,6 +756,7 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
       if (document.activeElement && typeof document.activeElement.blur === 'function') {
         document.activeElement.blur();
       }
+      requestAnimationFrame(()=>{if(el.searchPanel.getBoundingClientRect().top>12)window.scrollTo({top:Math.max(0,window.scrollY+el.searchPanel.getBoundingClientRect().top-8),behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});});
     }
 
     function setSearchCompactMode() {
