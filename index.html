@@ -528,6 +528,22 @@ html{scroll-padding-top:calc(var(--brand-height) + 170px)}
 @media(max-width:680px){.search-panel .search-title,.search-panel.compact .search-title{padding:7px 10px;font-size:.91rem}.search-heading svg{width:16px;height:16px}.search-panel .search-title small{display:none}.search-panel.compact .search-content{padding:8px}html{scroll-padding-top:calc(var(--brand-height) + 130px)}}
 @media(min-width:681px){html{scroll-padding-top:calc(var(--brand-height) + 190px)}}
 
+
+/* Weekly feature and installation help */
+.discovery .weekly{background:linear-gradient(125deg,#395d4a,#23483c);color:#fff9ed;border:1px solid #789580;box-shadow:0 4px 15px #23483c12;position:relative;overflow:hidden}
+.weekly-label{display:flex;align-items:center;gap:7px}
+.weekly-label .eyebrow{color:#e2edd8}
+.weekly-icon{font-size:1.4rem;flex:none}
+.weekly h2{font:400 1.3rem/1.3 Georgia,serif;color:#fff9ed;margin:6px 0;overflow-wrap:anywhere}
+.weekly #weeklyReference{color:#e2edd8;font-size:.85rem;margin:0 0 5px}
+.weekly .btn{background:#f8edca;border-color:#f8edca;color:#365741;min-height:36px;padding:7px 12px}
+.install-guide{background:#f0f4ee;border:1px solid #cdd5c9;border-radius:12px;padding:16px;margin-top:10px}
+.install-guide h2{font:400 1.2rem Georgia,serif;margin:0 0 10px}
+.install-guide ol{padding-left:22px;margin:8px 0 12px}
+.link-panel .install-guide button{display:inline-flex;width:auto;border:1px solid #a7b7a8;padding:8px 14px;border-radius:8px}
+#shareStatus:empty{display:none}
+@media(max-width:680px){.weekly-icon{font-size:1.25rem}}
+
 </style>
 
   <script defer src="https://cdn.vercel-insights.com/v1/script.js"></script>
@@ -548,12 +564,12 @@ html{scroll-padding-top:calc(var(--brand-height) + 170px)}
       </section>
     </header>
 
-    <div class="discovery"><div class="season-teaser"><div class="christmas-label"><span class="christmas-icon" aria-hidden="true">🎄</span><span class="eyebrow">Speciale Natale 2026</span><span class="christmas-stars" aria-hidden="true">✦</span></div><h2 style="font:400 1.3rem Georgia,serif;margin:6px 0">Un gustoso Natale</h2><p>12 nuove idee in regalo.</p><button class="btn" type="button" data-view="speciali">Scopri lo speciale →</button></div><div class="weekly"><span class="eyebrow">La ricetta della settimana</span><h2 id="weeklyTitle"></h2><button type="button" class="btn" id="weeklyOpen">Apri ricetta →</button></div></div>
+    <div class="discovery"><div class="season-teaser"><div class="christmas-label"><span class="christmas-icon" aria-hidden="true">🎄</span><span class="eyebrow">Speciale Natale 2026</span><span class="christmas-stars" aria-hidden="true">✦</span></div><h2 style="font:400 1.3rem Georgia,serif;margin:6px 0">Un gustoso Natale</h2><p>12 nuove idee in regalo.</p><button class="btn" type="button" data-view="speciali">Scopri lo speciale →</button></div><div class="weekly"><div class="weekly-label"><span class="weekly-icon" aria-hidden="true">🍴</span><span class="eyebrow">La ricetta della settimana</span></div><h2 id="weeklyTitle"></h2><p id="weeklyReference"></p><button type="button" class="btn" id="weeklyOpen">Apri ricetta →</button></div></div>
     <section class="search-panel" id="searchPanel" aria-label="Ricerca ricette">
       <div class="search-table">
         <div class="search-title">
           <span class="search-heading"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>Cerca una ricetta</span>
-          <small>283 ricette da scoprire</small>
+          
         </div>
         <div class="search-content">
           <form class="search-box" id="searchForm" role="search">
@@ -566,7 +582,7 @@ html{scroll-padding-top:calc(var(--brand-height) + 170px)}
       </div>
     </section>
 
-    <div class="recipe-tools"><button type="button" class="btn" id="surprise">↻ Sorprendimi!</button><button type="button" class="btn fav-toggle" id="favoritesToggle" aria-pressed="false">♡ Preferiti</button></div><div class="meta-bar"><span id="count" role="status"></span></div>
+    <div class="recipe-tools"><button type="button" class="btn" id="surprise">↻ Sorprendimi!</button><button type="button" class="btn fav-toggle" id="favoritesToggle" aria-pressed="false">♡ Preferiti</button></div>
 
     <section class="grid" id="results" aria-live="polite"></section>
     <section class="empty" id="emptyState">
@@ -604,7 +620,7 @@ html{scroll-padding-top:calc(var(--brand-height) + 170px)}
   <a href="https://www.instagram.com/progettolacucinadimanu/" target="_blank" rel="noopener noreferrer">Instagram <span>↗</span></a>
   <a href="https://www.facebook.com/progettolacucinadimanu" target="_blank" rel="noopener noreferrer">Facebook <span>↗</span></a>
   <a href="mailto:info@lacucinadimanu.com">Contattaci <span>↗</span></a>
-  <button type="button" id="shareApp">Condividi la webapp <span>↗</span></button><p id="shareStatus" role="status"></p>
+  <button type="button" id="shareApp">Condividi la webapp <span>↗</span></button><p id="shareStatus" role="status"></p><button type="button" id="installApp" aria-expanded="false" aria-controls="installGuide">Installa l’app sul cellulare <span aria-hidden="true">↓</span></button><div id="installGuide" class="install-guide" hidden><h2>Porta Manu sempre con te</h2><div id="installInstructions" role="status"></div><button type="button" id="closeInstall" class="btn">Chiudi</button></div>
   </div>
 </section>
     <button class="back-to-top" id="backToTop" type="button" aria-label="Torna in cima alla pagina" title="Torna in cima">↑</button>
@@ -859,7 +875,8 @@ html{scroll-padding-top:calc(var(--brand-height) + 170px)}
     }
     const week=Math.floor((Date.now()-Date.UTC(2026,0,5))/604800000);
     const weekly=RECIPES[((week%RECIPES.length)+RECIPES.length)%RECIPES.length];
-    document.getElementById('weeklyTitle').textContent=weekly.title;
+    document.getElementById('weeklyTitle').textContent=weekly.title.charAt(0).toUpperCase()+weekly.title.slice(1).toLowerCase();
+    document.getElementById('weeklyReference').textContent='Ricettario '+weekly.volume+' · pagina '+weekly.bookPage;
     document.getElementById('weeklyOpen').addEventListener('click',()=>openOriginal(weekly.id));
     document.getElementById('surprise').addEventListener('click',()=>openOriginal(RECIPES[Math.floor(Math.random()*RECIPES.length)].id));
     let specialsLoaded=false;
@@ -869,12 +886,7 @@ html{scroll-padding-top:calc(var(--brand-height) + 170px)}
       try{
         const res=await fetch('/speciali.json');if(!res.ok)throw Error('load');
         const editions=await res.json();
-        host.innerHTML=editions.map(ed=>'<article class="edition"><div class="edition-header"><span class="eyebrow">'+escapeHtml(ed.label)+'</span><h2>'+escapeHtml(ed.title)+'</h2><p>'+escapeHtml(ed.subtitle)+'</p><p>'+escapeHtml(ed.description)+'</p></div><input class="special-filter" type="search" aria-label="Cerca nello speciale" placeholder="Cerca nello speciale…"><div class="grid">'+ed.recipes.map(r=>'<article class="card special-card" data-search="'+escapeHtml(normalize([r.title,r.category,...r.ingredients].join(' ')))+'"><div class="card-top"><span class="category">'+escapeHtml(r.category)+'</span><span class="volume">Speciale</span></div><h2>'+escapeHtml(r.title)+'</h2><div class="page-ref">'+r.minutes+' min circa · '+r.servings+' persone · Facile</div><details><summary>Apri ricetta</summary><div class="recipe-body"><h3>Ingredienti</h3><ul>'+r.ingredients.map(i=>'<li>'+escapeHtml(i)+'</li>').join('')+'</ul><h3>Preparazione</h3><ol>'+r.steps.map(i=>'<li>'+escapeHtml(i)+'</li>').join('')+'</ol><h3>Un piccolo consiglio</h3><p>'+escapeHtml(r.tip)+'</p></div></details></article>').join('')+'</div><p class="special-empty" hidden>Nessuna ricetta trovata.</p></article>').join('');
-        host.querySelectorAll('.special-filter').forEach(input=>input.addEventListener('input',()=>{
-          const section=input.closest('.edition');const q=normalize(input.value);let count=0;
-          section.querySelectorAll('.special-card').forEach(card=>{card.hidden=!card.dataset.search.includes(q);if(!card.hidden)count++;});
-          section.querySelector('.special-empty').hidden=count!==0;
-        }));
+        host.innerHTML=editions.map(ed=>'<article class="edition"><div class="edition-header"><span class="eyebrow">'+escapeHtml(ed.label)+'</span><h2>'+escapeHtml(ed.title)+'</h2><p>'+escapeHtml(ed.subtitle)+'</p><p>'+escapeHtml(ed.description)+'</p></div><div class="grid">'+ed.recipes.map(r=>'<article class="card special-card"><div class="card-top"><span class="category">'+escapeHtml(r.category)+'</span><span class="volume">Speciale</span></div><h2>'+escapeHtml(r.title)+'</h2><div class="page-ref">'+r.minutes+' min circa · '+r.servings+' persone · Facile</div><details><summary>Apri ricetta</summary><div class="recipe-body"><h3>Ingredienti</h3><ul>'+r.ingredients.map(i=>'<li>'+escapeHtml(i)+'</li>').join('')+'</ul><h3>Preparazione</h3><ol>'+r.steps.map(i=>'<li>'+escapeHtml(i)+'</li>').join('')+'</ol><h3>Un piccolo consiglio</h3><p>'+escapeHtml(r.tip)+'</p></div></details></article>').join('')+'</div></article>').join('');
         specialsLoaded=true;
       }catch(_){host.textContent='Non è stato possibile caricare gli speciali. Riprova.';const b=document.createElement('button');b.className='btn';b.textContent='Riprova';b.onclick=loadSpecials;host.append(b);}
     }
@@ -883,6 +895,35 @@ html{scroll-padding-top:calc(var(--brand-height) + 170px)}
       const url='https://app.lacucinadimanu.com/';
       try{if(navigator.share){await navigator.share({title:'La cucina di Manu',url});}else if(navigator.clipboard){await navigator.clipboard.writeText(url);status.textContent='Collegamento copiato.';}else{status.textContent=url;}}catch(e){if(e.name!=='AbortError')status.textContent=url;}
     });
+
+    let installPrompt=null;
+    const installButton=document.getElementById('installApp');
+    const installGuide=document.getElementById('installGuide');
+    const installInstructions=document.getElementById('installInstructions');
+    window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();installPrompt=event;});
+    function isInstalled(){return window.matchMedia('(display-mode: standalone)').matches || navigator.standalone===true;}
+    function installHelp(message){
+      const ua=navigator.userAgent||'';
+      const ios=/iPhone|iPad|iPod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+      const android=/Android/i.test(ua);
+      let steps;
+      if(isInstalled()){installInstructions.textContent='L’app è già installata su questo dispositivo. Non devi fare nulla.';}
+      else {
+        if(ios)steps=['Apri questa pagina in Safari.','Tocca Condividi (quadrato con freccia verso l’alto).','Seleziona Aggiungi alla schermata Home e conferma con Aggiungi.'];
+        else if(android)steps=['Apri questa pagina in Chrome.','Tocca il menu ⋮ in alto a destra.','Scegli Installa app oppure Aggiungi a schermata Home e conferma.'];
+        else steps=['Sul cellulare apri app.lacucinadimanu.com in Safari (iPhone) o Chrome (Android).','Su iPhone: Condividi → Aggiungi alla schermata Home.','Su Android: menu ⋮ → Installa app oppure Aggiungi a schermata Home.','Su computer, se disponibile, usa l’icona di installazione nella barra degli indirizzi o il menu del browser.'];
+        installInstructions.innerHTML=(message?'<p>'+escapeHtml(message)+'</p>':'')+'<ol>'+steps.map(s=>'<li>'+escapeHtml(s)+'</li>').join('')+'</ol>';
+      }
+      installGuide.hidden=false;installButton.setAttribute('aria-expanded','true');
+    }
+    installButton.addEventListener('click',async()=>{
+      if(isInstalled()||!installPrompt){installHelp();return;}
+      const prompt=installPrompt;installPrompt=null;
+      try{await prompt.prompt();const choice=await prompt.userChoice;if(choice.outcome==='accepted'){installInstructions.textContent='Richiesta di installazione accettata.';installGuide.hidden=false;installButton.setAttribute('aria-expanded','true');}else installHelp();}catch(_){installHelp();}
+    });
+    window.addEventListener('appinstalled',()=>{installPrompt=null;installInstructions.textContent='App installata! La trovi sulla schermata del tuo dispositivo.';installGuide.hidden=false;installButton.setAttribute('aria-expanded','true');});
+    document.getElementById('closeInstall').addEventListener('click',()=>{installGuide.hidden=true;installButton.setAttribute('aria-expanded','false');installButton.focus();});
+
     showView(currentView(),false);
 
   </script>
