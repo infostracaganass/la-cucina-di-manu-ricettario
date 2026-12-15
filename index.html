@@ -507,13 +507,21 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 @media(max-width:680px){.discovery{grid-template-columns:minmax(0,1fr);gap:8px}.weekly,.season-teaser{padding:12px 14px}.christmas-icon{font-size:1.25rem}.season-teaser .btn,.weekly .btn{width:auto;max-width:100%}}
 @media(prefers-reduced-motion:reduce){.christmas-icon{animation:none}}
 
+
+/* Persistent compact brand header */
+:root{--brand-height:61px}
+.brandbar{position:sticky;top:0;z-index:50;box-sizing:border-box;min-height:var(--brand-height);justify-content:flex-start;background:#fffdf8;box-shadow:0 4px 9px rgba(39,59,48,.04)}
+.search-panel,.search-panel.compact{top:var(--brand-height)}
+html{scroll-padding-top:calc(var(--brand-height) + 170px)}
+@media(max-width:680px){:root{--brand-height:45px}html{scroll-padding-top:calc(var(--brand-height) + 90px)}}
+
 </style>
 
   <script defer src="https://cdn.vercel-insights.com/v1/script.js"></script>
 </head>
 <body>
   <main class="page">
-    <nav class="brandbar" aria-label="Progetto La cucina di Manu"><span class="brand-identity"><img src="/icon-192.png" alt=""><strong>La cucina di Manu</strong></span><button type="button" class="brand-order btn" data-view="ricettari">Ricettari</button></nav>
+    <nav class="brandbar" aria-label="Progetto La cucina di Manu"><span class="brand-identity"><img src="/icon-192.png" alt=""><strong>La cucina di Manu</strong></span></nav>
     <section class="app-view" id="view-ricette">
     <header>
       <section class="hero" aria-label="Introduzione">
@@ -756,7 +764,7 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
       if (document.activeElement && typeof document.activeElement.blur === 'function') {
         document.activeElement.blur();
       }
-      requestAnimationFrame(()=>{if(el.searchPanel.getBoundingClientRect().top>12)window.scrollTo({top:Math.max(0,window.scrollY+el.searchPanel.getBoundingClientRect().top-8),behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});});
+      requestAnimationFrame(()=>{if(el.searchPanel.getBoundingClientRect().top>document.querySelector('.brandbar').getBoundingClientRect().bottom+4)window.scrollTo({top:Math.max(0,window.scrollY+el.searchPanel.getBoundingClientRect().top-document.querySelector('.brandbar').getBoundingClientRect().bottom),behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});});
     }
 
     function setSearchCompactMode() {
